@@ -25,6 +25,17 @@ class TestParseRepoRef(unittest.TestCase):
         self.assertEqual(
             parse_repo_ref("https://github.com/psf/black.git/"), ("psf", "black"))
 
+    def test_common_pasted_github_references(self):
+        refs = [
+            "https://github.com/psf/black?tab=readme-ov-file",
+            "https://github.com/psf/black#readme",
+            "ssh://git@github.com/psf/black.git",
+            "git://github.com/psf/black.git",
+        ]
+        for ref in refs:
+            with self.subTest(ref=ref):
+                self.assertEqual(parse_repo_ref(ref), ("psf", "black"))
+
     def test_ssh_style(self):
         self.assertEqual(
             parse_repo_ref("git@github.com:psf/black.git"), ("psf", "black"))

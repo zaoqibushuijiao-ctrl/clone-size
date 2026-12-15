@@ -35,7 +35,8 @@ def parse_repo_ref(ref: str) -> tuple[str, str]:
     """
     text = ref.strip()
     text = re.sub(r"^git@github\.com:", "", text)
-    text = re.sub(r"^https?://(?:www\.)?github\.com/", "", text)
+    text = re.sub(r"^(?:https?|ssh|git)://(?:git@)?(?:www\.)?github\.com/", "", text)
+    text = text.split("?", 1)[0].split("#", 1)[0]
     text = text.strip("/")
     if text.endswith(".git"):
         text = text[:-4]

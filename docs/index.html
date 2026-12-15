@@ -89,7 +89,8 @@ var TIERS = [
 function parseRepoRef(ref) {
   var text = ref.trim()
     .replace(/^git@github\.com:/, "")
-    .replace(/^https?:\/\/(www\.)?github\.com\//, "")
+    .replace(/^(https?|ssh|git):\/\/(git@)?(www\.)?github\.com\//, "")
+    .split(/[?#]/)[0]
     .replace(/^\/+|\/+$/g, "");
   if (text.endsWith(".git")) text = text.slice(0, -4);
   var parts = text.split("/");

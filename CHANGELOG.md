@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fix parsing of pasted GitHub references with query strings or fragments
+  (e.g. `?tab=readme-ov-file`, `#readme`) and `ssh://` / `git://` URLs,
+  in both the CLI and the web version.
+
 ## 0.1.0 — 2026-12-15
 
 - First release.
