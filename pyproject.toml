@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clone-size"
+version = "0.1.0"
+description = "How big is this GitHub repo before you clone it? Size tier, language mix, mobile-data hint, shallow-clone command."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "pei" }]
+keywords = ["github", "open-source", "cli", "git-clone", "repo-size"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development",
+]
+
+[project.scripts]
+clone-size = "clone_size.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/zaoqibushuijiao-ctrl/clone-size"
+Issues = "https://github.com/zaoqibushuijiao-ctrl/clone-size/issues"
+
+[tool.setuptools.packages.find]
+include = ["clone_size*"]
